@@ -1,6 +1,6 @@
 import styles from "./projectModal.module.css";
 import { motion } from "motion/react";
-import ProjectStatus, { type ProjectStatusType } from "../projectStatus/Projectstatus";
+import ProjectStatus, { type ProjectStatusType } from "../projectStatus/ProjectStatus";
 
 type ProjectSection = {
   title: string;
