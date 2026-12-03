@@ -347,6 +347,10 @@ export default function HomePage() {
             </p>
 
             <p>
+              I have experience working in Agile development environments using Scrum, with an emphasis on iterative development, collaboration, and continuous improvement.
+            </p>
+
+            <p>
               Alongside software development, I have experience working as a
               business engineer. I have created diagrams to communicate
               requirements, processes, and system designs, including C4 model
