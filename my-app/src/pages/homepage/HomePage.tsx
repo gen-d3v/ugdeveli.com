@@ -27,13 +27,23 @@ function scrollToSection(id: string) {
   };
 }
 
+type ProjectSection = {
+  title: string;
+  content: string;
+};
+
 type Project = {
   id: string;
   title: string;
   summary: string;
-  description: string;
   logo?: string;
   status: ProjectStatus;
+  technologies: string[];
+  nda?: boolean;
+  repositoryUrl?: string;
+  demoUrl?: string;
+  sections: ProjectSection[];
+
 };
 
 const techStack = [
@@ -64,90 +74,196 @@ const projects: Project[] = [
     title: "Update Monitor 2026",
     summary:
       "Automates the detection and notification of software updates for customer applications.",
-    description: `
-This is an ongoing internship project I am developing during the third year of my bachelor's degree. As the sole engineer, I am responsible for its design and development, incorporating input from the customer.
-
-The project aims to reduce the manual effort required to check whether updates are available for customer applications. The solution is being developed to use several detection methods, including APIs, RSS feeds, web scraping, and browser automation. It is being built with Spring Boot, with WebMagic for web scraping.
-
-Due to a non-disclosure agreement, I cannot share the source code or repository.
-    `,
+sections: [
+  {
+    title: "Overview",
+    content: `An ongoing third-year internship project focused on automating the detection of available software updates for customer applications. The project aims to reduce manual verification efforts and improve the reliability of update information.`,
+  },
+  {
+    title: "My role",
+    content: `As the sole engineer on the project, I am responsible for researching detection methods, defining the architecture, and designing and developing the solution based on customer requirements.`,
+  },
+  {
+    title: "Technical approach",
+    content: `The solution is being developed using Spring Boot and is designed to support multiple detection methods, including APIs, RSS feeds, web scraping, and browser automation. WebMagic is used to extract version information from web pages.`,
+  },
+  {
+    title: "Research",
+    content: `Alongside development, I investigate how software vendors publish update information, which detection methods can be applied, and how the reliability of retrieved version information can be assessed.`,
+  },
+],
     logo: NDA,
     status: "in-progress",
+    technologies: [
+      "Java",
+      "Springboot",
+      "Docker"
+    ],
+    nda: true,
   },
   {
     id: "workforce-crm",
     title: "Privacy-Focused Workforce CRM 2026",
     summary:
       "A web application for securely managing workers and employment relationships.",
-    description: `
-A Spring Boot application designed to help a local security company manage employee records and employment-related administration. The project is being developed with data protection and GDPR requirements in mind, including the encryption of sensitive information, with the goal of preparing it for practical use.
-
-Development is currently on hold while I focus on my internship.
-    `,
+  sections: [
+  {
+    title: "Overview",
+    content: `A workforce management application designed for a local security company to centralize employee records and employment-related administration.`,
+  },
+  {
+    title: "My role",
+    content: `I am responsible for designing and developing the application, with particular attention to secure data management and the company's operational requirements.`,
+  },
+  {
+    title: "Technical approach",
+    content: `The application is being developed using Spring Boot, with encryption mechanisms for protecting sensitive information. Privacy, data protection, and GDPR requirements are considered throughout the design process.`,
+  },
+  {
+    title: "Current state",
+    content: `Development is currently on hold while I focus on my internship. The long-term objective is to prepare the application for practical business use.`,
+  },
+],
     logo: kilic,
     status: "on-hold",
+       technologies: [
+        "Java",
+        "Spring boot",
+        "PostgreSql",
+        "JPA / Hibernate",
+        "TypeScript",
+        "React",
+    ],
   },
   {
     id: "proxmox-home-lab",
     title: "Proxmox Home Lab 2026",
     summary: "Three-node home cluster automated with OpenTofu and Ansible.",
-    description: `
-This is a continuously evolving project. A previous school project sparked my interest in self-hosting and cloud infrastructure, so I bought refurbished enterprise-grade computers and built my own homelab. I continue to expand and adapt it, using it to develop and test other projects before deploying them to production.
-
-I use OpenTofu to provision virtual machines and Ansible to automate server management. The homelab also hosts virtual machines running PostgreSQL and Docker containers.
-
-A Raspberry Pi serves as my Ansible control node, allowing me to remotely wake servers over Wake-on-LAN and shut them down when they are not in use.
-    `,
+   sections: [
+  {
+    title: "Overview",
+    content: `A self-hosted, three-node Proxmox cluster built using refurbished hardware. The project serves as a personal environment for experimenting with virtualization, infrastructure automation, and application deployment.`,
+  },
+  {
+    title: "My role",
+    content: `I am responsible for the design, configuration, maintenance, and continuous expansion of the infrastructure. The homelab also serves as a development and testing environment for my other projects.`,
+  },
+  {
+    title: "Infrastructure as Code",
+    content: `Virtual machines are provisioned using OpenTofu, while Ansible is used to automate server configuration and management. The infrastructure hosts PostgreSQL instances, Docker containers, and development environments.`,
+  },
+  {
+    title: "Infrastructure automation",
+    content: `A Raspberry Pi acts as the Ansible control node, enabling centralized server management and remote power management through Wake-on-LAN and automated shutdown procedures.`,
+  },
+],
     logo: gitHub,
     status: "in-progress",
+           technologies: [
+            	"Proxmox VE", 
+              "OpenTofu", 
+              "Ansible", 
+              "Docker", 
+              "Debian"
+    ],
+    repositoryUrl: "https://github.com/gen-d3v/Homelab"
   },
   {
     id: "studio-cr-cloud",
     title: "Studio CR Cloud — Private Cloud for Cyber Resilience 2026",
     summary:
       "Proxmox-based platform for cybersecurity education and exercises.",
-    description: `
-This ambitious university project aimed to create a bare-metal environment where students from different universities could participate in penetration-testing competitions, Capture the Flag (CTF) challenges, and cyber wargames. Our team was responsible for sourcing the hardware and developing the platform’s business case.
-
-During the early prototyping phase, I sourced and procured hardware for the team to experiment with while we developed the business case. Drawing on my experience with Raspberry Pi devices and Linux distributions, I also supported the developers with technical tasks. I reviewed network designs and provided feedback on risk treatment plans and the decision-making framework.
-
-I acted as a liaison between the client and the team and also served as Product Owner. I communicated requirements and feedback, translating technical concepts for different audiences and helping turn discussions into clear objectives for the team. The team worked in an Agile environment.
-
-As the project progressed, I became increasingly involved in governance discussions. I held several meetings with the AUAS Information Manager to explore whether the university’s infrastructure could host the project environments. Early on, we recognized that continuing along the planned path could eventually bring some activities into conflict with university policies. We identified this as a potential future risk; no policies had been breached. To support the governance process, I authored an Information Security and Privacy (IB&P) assessment documenting the project’s key security and privacy risks and requirements.
-
-I also created a knowledge base for the next team and designed a hybrid architecture to support the project handover.
-`,
+  sections: [
+  {
+    title: "Overview",
+    content: `A multidisciplinary university project focused on designing a private cloud environment for cybersecurity education, penetration-testing competitions, Capture the Flag challenges, and cyber wargames.`,
+  },
+  {
+    title: "My role",
+    content: `I served as Product Owner and acted as a liaison between the client and the development team. My responsibilities included requirements management, stakeholder communication, hardware procurement, and supporting technical decision-making.`,
+  },
+  {
+    title: "Technical contributions",
+    content: `I contributed to infrastructure prototyping, reviewed network designs, and provided feedback on risk treatment plans and the project's decision-making framework.`,
+  },
+  {
+    title: "Security and governance",
+    content: `I participated in governance discussions with the university's Information Manager to explore infrastructure hosting possibilities. I also authored an Information Security and Privacy (IB&P) assessment addressing the project's security and privacy risks and requirements.`,
+  },
+  {
+    title: "Project handover",
+    content: `To support project continuity, I designed a hybrid architecture and created a knowledge base for the succeeding project team.`,
+  },
+],
     logo: auas,
     status: "completed",
+           technologies: [
+            "Proxmox VE", 
+            "Linux"
+    ],
   },
   {
     id: "election-results-explorer",
     title: "Election Results Explorer 2025",
     summary: "Spring Boot application for processing Dutch election results.",
-    description: `
-    This was my first Java project, and I learned Spring Boot and JPA/Hibernate while working on it. The goal was to help young adults engage with local and national politics. I was also introduced to Vue.js, although most of my work focused on the Java backend and XML data processing.
-
-    My main contribution was designing and building an XML parser for the 2021 and 2023 and eventually the 2025 election datasets. I used a Domain-Driven Design (DDD) approach and kept the parsing logic separate from the election website. The parser supplied raw records that other team members could transform into relational data, while the application presented results at both national and constituency levels. Building it was challenging but rewarding, and gave me practical experience designing a data-processing component.
-
-    The project introduced me to monorepos, architectural patterns, and database conventions. I also improved data-loading performance through query optimization, indexing, and caching, reducing the relevant load time from about 15 seconds to a few milliseconds.
-    `,
+   sections: [
+  {
+    title: "Overview",
+    content: `A university project focused on making Dutch election results more accessible to young adults through an interactive web application. This was my first Java project.`,
+  },
+  {
+    title: "My role",
+    content: `My primary responsibility was designing and developing an XML parser for the 2021, 2023, and 2025 election datasets, with my contributions primarily focused on backend development and data processing.`,
+  },
+  {
+    title: "Technical approach",
+    content: `Using Domain-Driven Design principles, I separated the data-processing component from the web application, allowing other team members to transform the extracted records into relational data. The project was developed using Java, Spring Boot, JPA/Hibernate, and Vue.js.`,
+  },
+  {
+    title: "Performance optimization",
+    content: `I improved data-loading performance through query optimization, database indexing, and caching, reducing the relevant loading time from approximately 15 seconds to a few milliseconds.`,
+  },
+],
     logo: auas,
     status: "completed",
+           technologies: [
+            	"Java", 
+              "Spring Boot", 
+              "JPA/Hibernate", 
+              "TypeScript",
+              "Vue.js"
+    ],
   },
   {
     id: "webshop",
     title: "WebShop 2025",
     summary: "A TypeScript webshop for selling games.",
-    description: `
-    This was our first project working with product owners. Our task was to build a website for selling video games.
-    
-    This was also the project where software architecture started to click for me. It was my first hands-on experience with N-layer architecture, object-oriented design, separation of concerns, and dependency injection in TypeScript. Organizing the code into layers and folders helped me understand how to structure a project and separate responsibilities.
-      
-    I began applying these principles in my own work and experimenting with the project structure while keeping my contributions aligned with the team’s work. As I became more comfortable with the architecture, tasks that had initially taken me a couple of days began taking only a few hours.
-    `,
+   sections: [
+  {
+    title: "Overview",
+    content: `A university team project focused on developing an e-commerce platform for selling video games in collaboration with product owners.`,
+  },
+  {
+    title: "My role",
+    content: `I contributed to the development of the application while experimenting with software architecture and project organization, ensuring that my contributions remained aligned with the team's work.`,
+  },
+  {
+    title: "Technical approach",
+    content: `The project introduced me to N-layer architecture, object-oriented design, separation of concerns, and dependency injection in TypeScript. I applied these principles to organize my contributions into components with clearly defined responsibilities.`,
+  },
+  {
+    title: "Key learnings",
+    content: `Through this project, I developed a stronger understanding of how architectural decisions influence maintainability, development efficiency, and collaboration within a software engineering team.`,
+  },
+],
     logo: auas,
     status: "completed",
+           technologies: [
+            "TypeScript",
+            "sql"
+    ],
   },
+  
 ];
 
 export default function HomePage() {
@@ -197,11 +313,11 @@ export default function HomePage() {
             <a href="#experience" onClick={scrollToSection("experience")}>
               Experience
             </a>
-            <a href="#tech-stack" onClick={scrollToSection("tech-stack")}>
-              Tech Stack
-            </a>
             <a href="#projects" onClick={scrollToSection("projects")}>
               Projects
+            </a>
+             <a href="#tech-stack" onClick={scrollToSection("tech-stack")}>
+              Tech Stack
             </a>
           </nav>
 
@@ -275,6 +391,25 @@ export default function HomePage() {
             </article>
           </section>
 
+
+          <section id="projects" aria-labelledby="projects-title">
+            <h2 id="projects-title">Projects</h2>
+
+            <div className={styles.projectGrid}>
+              {projects.map((project) => (
+                <Card
+                  id={project.id}
+                  key={project.id}
+                  title={project.title}
+                  summary={project.summary}
+                  logo={project.logo}
+                  status={project.status}
+                  onClick={() => setSelectedProject(project)}
+                />
+              ))}
+            </div>
+          </section>
+
           <section
             id="tech-stack"
             className={styles.techStack}
@@ -319,27 +454,10 @@ export default function HomePage() {
             </div>
           </section>
 
-          <section id="projects" aria-labelledby="projects-title">
-            <h2 id="projects-title">Projects</h2>
-
-            <div className={styles.projectGrid}>
-              {projects.map((project) => (
-                <Card
-                  id={project.id}
-                  key={project.id}
-                  title={project.title}
-                  summary={project.summary}
-                  logo={project.logo}
-                  status={project.status}
-                  onClick={() => setSelectedProject(project)}
-                />
-              ))}
-            </div>
-          </section>
         </main>
 
         <aside className={styles.rightSidebar} aria-label="External links">
-          <h2>Links</h2>
+          <h2>Contact me</h2>
 
           <a className={styles.downloadButton} href="/files/cvUGD.pdf" download>
             Download CV

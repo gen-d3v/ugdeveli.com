@@ -1,17 +1,31 @@
-import TypewriterText from "../typewriter/TypewriterText";
 import styles from "./projectModal.module.css";
 import { motion } from "motion/react";
+import ProjectStatus, { type ProjectStatusType } from "../projectStatus/Projectstatus";
+
+type ProjectSection = {
+  title: string;
+  content: string;
+};
 
 type ProjectModalProps = {
   project: {
     id: string | undefined;
     title: string;
-    description: string;
+    technologies: string[];
+    status: ProjectStatusType
+    nda?: boolean;
+    repositoryUrl?: string;
+    demoUrl?: string;
+      sections: ProjectSection[];
+
   };
   onClose: () => void;
 };
 
-export default function ProjectModal({ project, onClose }: ProjectModalProps) {
+export default function ProjectModal({
+  project,
+  onClose,
+}: ProjectModalProps) {
   return (
     <motion.div
       className={styles.modalBackdrop}
@@ -37,10 +51,78 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           <span aria-hidden="true">×</span>
         </button>
 
-        <h2 id="project-modal-title">{project.title}</h2>
-        <p className={styles.projectDescription}>
-          <TypewriterText text={project.description} />
-        </p>
+        <header className={styles.modalHeader}>
+          <ProjectStatus status={project.status} />
+
+          <div className={styles.titleRow}>
+            <h2 id="project-modal-title">
+              {project.title}
+            </h2>
+
+            <div className={styles.techStack}>
+              {project.technologies.map((technology) => (
+                <span
+                  key={technology}
+                  className={styles.techTag}
+                >
+                  {technology}
+                </span>
+              ))}
+            </div>
+          </div>
+        </header>
+
+       <div className={styles.modalBody}>
+  {project.sections.map((section) => (
+    <section
+      key={section.title}
+      className={styles.projectSection}
+    >
+      <h3 className={styles.sectionTitle}>
+        {section.title}
+      </h3>
+
+      <p className={styles.projectDescription}>
+        {section.content}
+      </p>
+    </section>
+  ))}
+</div>
+
+            {(project.nda || project.repositoryUrl || project.demoUrl) && (
+                  <footer className={styles.modalFooter}>
+            {project.nda ? (
+              <div className={styles.ndaNotice}>
+                <strong>Private repository</strong>
+                <span>
+                  Source code unavailable due to a non-disclosure agreement.
+                </span>
+              </div>
+            ) : (
+              <div className={styles.projectLinks}>
+                {project.repositoryUrl && (
+                  <a
+                    href={project.repositoryUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Source code ↗
+                  </a>
+                )}
+
+                {project.demoUrl && (
+                  <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Live demo ↗
+                  </a>
+                 )}
+                </div>
+              )}
+            </footer>
+          )}
       </motion.section>
     </motion.div>
   );
