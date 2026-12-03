@@ -33,21 +33,30 @@ export default function Card({
 }: CardProps) {
   return (
     <motion.button
-      layoutId={`project-${id}`}
-      className={styles.card}
-      type="button"
-      onClick={onClick}
-    >
-      <span className={styles.logo}>{logo && <img src={logo} alt="" />}</span>
+  layoutId={`project-${id}`}
+  className={styles.card}
+  type="button"
+  onClick={onClick}
+  aria-haspopup="dialog"
+>
+  <span className={styles.logo}>
+    {logo && <img src={logo} alt="" />}
+  </span>
 
-      <span className={styles.text}>
-        <span className={`${styles.status} ${statusClasses[status]}`}>
-          <span className={styles.statusDot} aria-hidden="true" />
-          {statusLabels[status]}
-        </span>
-        <span className={styles.title}>{title}</span>
-        <span className={styles.description}>{summary}</span>
-      </span>
-    </motion.button>
+  <span className={styles.text}>
+    <span className={`${styles.status} ${statusClasses[status]}`}>
+      <span className={styles.statusDot} aria-hidden="true" />
+      {statusLabels[status]}
+    </span>
+
+    <span className={styles.title}>{title}</span>
+    <span className={styles.description}>{summary}</span>
+  </span>
+
+  <span className={styles.footer}>
+    <span>View project</span>
+    <span aria-hidden="true">→</span>
+  </span>
+</motion.button>
   );
 }
