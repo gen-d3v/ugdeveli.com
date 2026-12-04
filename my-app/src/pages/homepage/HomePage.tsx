@@ -48,7 +48,7 @@ type Project = {
 
 const techStack = [
   { name: "Java", logo: java },
-  { name: "TypeScript", logo: ts },
+  { name: "JavaScript/TypeScript", logo: ts },
 ];
 
 const frameworks = [
@@ -131,7 +131,7 @@ sections: [
         "Spring boot",
         "PostgreSql",
         "JPA / Hibernate",
-        "TypeScript",
+        "JavaScript/TypeScript",
         "React",
     ],
   },
@@ -230,14 +230,14 @@ sections: [
             	"Java", 
               "Spring Boot", 
               "JPA/Hibernate", 
-              "TypeScript",
+              "JavaScript/TypeScript",
               "Vue.js"
     ],
   },
   {
     id: "webshop",
     title: "WebShop 2025",
-    summary: "A TypeScript webshop for selling games.",
+    summary: "A JavaScript/TypeScript webshop for selling games.",
    sections: [
   {
     title: "Overview",
@@ -249,7 +249,7 @@ sections: [
   },
   {
     title: "Technical approach",
-    content: `The project introduced me to N-layer architecture, object-oriented design, separation of concerns, and dependency injection in TypeScript. I applied these principles to organize my contributions into components with clearly defined responsibilities.`,
+    content: `The project introduced me to N-layer architecture, object-oriented design, separation of concerns, and dependency injection in JavaScript/TypeScript. I applied these principles to organize my contributions into components with clearly defined responsibilities.`,
   },
   {
     title: "Key learnings",
@@ -259,7 +259,7 @@ sections: [
     logo: auas,
     status: "completed",
            technologies: [
-            "TypeScript",
+            "JavaScript/TypeScript",
             "sql"
     ],
   },
@@ -390,7 +390,7 @@ export default function HomePage() {
                 Supported first-year students through code reviews and guidance
                 on APIs, Web Components, object-oriented programming, and
                 selected SOLID principles. The coursework primarily used
-                TypeScript.
+                JavaScript/TypeScript.
               </p>
             </article>
           </section>
