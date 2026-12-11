@@ -15,7 +15,7 @@ import {
   proxmox,
   react,
   spring,
-  ts,
+  jsts,
   vue,
 } from "../../assets/logo";
 import { AnimatePresence } from "motion/react";
@@ -48,7 +48,8 @@ type Project = {
 
 const techStack = [
   { name: "Java", logo: java },
-  { name: "JavaScript/TypeScript", logo: ts },
+  { name: `JavaScript
+          /TypeScript`, logo: jsts },
 ];
 
 const frameworks = [
